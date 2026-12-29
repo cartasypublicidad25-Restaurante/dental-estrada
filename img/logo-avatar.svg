@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" fill="#F5FAFC"/>
+  <circle cx="200" cy="185" r="150" fill="#E4F5FA"/>
+  <circle cx="200" cy="185" r="150" fill="none" stroke="#0B5D7A" stroke-width="6"/>
+  <rect x="128" y="72" width="144" height="144" rx="46" fill="#0B5D7A"/>
+  <path d="M200 108 C185 93 156 95 148 116 C143 129 150 141 154 153 C157 165 160 196 171 196 C182 196 179 166 192 166 L208 166 C221 166 218 196 229 196 C240 196 243 165 246 153 C250 141 257 129 252 116 C244 95 215 93 200 108 Z" fill="#FFFFFF"/>
+  <path d="M178 135 C186 147 214 147 222 135" fill="none" stroke="#FF6B57" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="252" cy="100" r="10" fill="#FF6B57"/>
+  <text x="200" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700" fill="#0C2A3A">Dental Estrada</text>
+  <text x="200" y="328" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="3" fill="#0B5D7A">DRA. YESENIA ESTRADA</text>
+</svg>
