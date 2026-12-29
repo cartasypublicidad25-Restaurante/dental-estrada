@@ -85,9 +85,11 @@ form button{grid-column:1/-1;width:100%;padding:13px}
 .loc-row .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;flex:none;font-size:19px}
 .loc-row b{display:block;font-size:14.5px}
 .loc-row span{color:var(--muted);font-size:13.5px}
-.map{background:linear-gradient(135deg,#0b5d7a,#08465c);border-radius:var(--radius);padding:26px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
-.map h3{margin:0;font-size:21px}
-.map p{margin:6px 0 16px;color:#c5dfea;font-size:14px}
+.map-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.map-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:6px 6px 0}
+.map-head h3{margin:0;font-size:21px}
+.map-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:340px}
+.gmap{width:100%;height:300px;border:0;border-radius:16px;display:block;background:#e4f5fa}
 footer{padding:28px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
 footer b{color:var(--ink)}
 .sim-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
@@ -110,8 +112,8 @@ footer b{color:var(--ink)}
 .sim-toast{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(12,42,58,.88);color:#fff;padding:10px 12px;border-radius:12px;font-size:12.5px;text-align:center;display:none;z-index:2}
 .cta-float{position:fixed;right:16px;bottom:18px;z-index:70;display:flex;flex-direction:column;align-items:center;gap:5px;width:92px;padding:11px 8px 10px;border-radius:24px;background:linear-gradient(160deg,#ff7a66,#ff5742);color:#fff;text-decoration:none;box-shadow:0 12px 30px rgba(255,87,66,.40);border:2px solid #fff;transition:transform .15s ease}
 .cta-float:hover{transform:translateY(-2px) scale(1.03)}
-.cta-tooth{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.12)}
-.cta-tooth svg{width:30px;height:30px;display:block}
+.cta-tooth{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.cta-tooth img{width:42px;height:auto;display:block}
 .cta-label{font-size:11.5px;font-weight:800;line-height:1.12;text-align:center;letter-spacing:.1px}
 @media (max-width:900px){
   .hero-grid,.split,.booking,.location,.sim-wrap{grid-template-columns:1fr}
@@ -136,8 +138,8 @@ footer b{color:var(--ink)}
   .brand img{height:44px}
   .btn-wa.header-wa{display:none}
   .cta-float{width:76px;padding:9px 6px 8px;border-radius:20px;right:10px;bottom:12px}
-  .cta-tooth{width:38px;height:38px}
-  .cta-tooth svg{width:25px;height:25px}
+  .cta-tooth{width:42px;height:42px}
+  .cta-tooth img{width:34px}
   .cta-label{font-size:10px}
 }
 </style>
@@ -334,21 +336,24 @@ footer b{color:var(--ink)}
       </div>
       <div class="location">
         <div class="loc-box">
-          <div class="loc-row"><div class="ic">📍</div><div><b data-es>Dirección</b><b data-en>Address</b><span data-es>Zona Urbana Río, Tijuana, B.C., México</span><span data-en>Zona Urbana Río, Tijuana, B.C., Mexico</span></div></div>
+          <div class="loc-row"><div class="ic">📍</div><div><b data-es>Dirección</b><b data-en>Address</b><span data-es>Blvrd Gral. Rodolfo Sánchez Taboada 1012-Notaría 5, Zona Urbana Río, Tijuana, B.C.</span><span data-en>Blvrd Gral. Rodolfo Sánchez Taboada 1012-Notaría 5, Zona Urbana Río, Tijuana, B.C.</span></div></div>
           <div class="loc-row"><div class="ic">📞</div><div><b data-es>Teléfono y WhatsApp</b><b data-en>Phone &amp; WhatsApp</b><span><a href="tel:+526641143574">+52 664 114 3574</a></span></div></div>
           <div class="loc-row"><div class="ic">📷</div><div><b>Instagram</b><span><a href="https://www.instagram.com/dentaljessestrada/" target="_blank" rel="noopener">@dentaljessestrada</a></span></div></div>
           <div class="loc-row"><div class="ic">🦷</div><div><b data-es>Atendida por</b><b data-en>Attended by</b><span>Dra. Yesenia Estrada</span></div></div>
-          <p style="color:var(--muted);font-size:12px;margin:4px 0 0" data-es>La dirección exacta y los horarios se confirman por WhatsApp.</p>
-          <p style="color:var(--muted);font-size:12px;margin:4px 0 0" data-en>Exact address and hours are confirmed via WhatsApp.</p>
+          <p style="color:var(--muted);font-size:12px;margin:4px 0 0" data-es>Dirección tomada de su perfil de Doctoralia; confírmala al agendar. Horarios por WhatsApp.</p>
+          <p style="color:var(--muted);font-size:12px;margin:4px 0 0" data-en>Address taken from her Doctoralia profile; confirm when booking. Hours via WhatsApp.</p>
         </div>
-        <div class="map">
-          <div>
-            <h3 data-es>¿Cómo llegar?</h3><h3 data-en>Getting here</h3>
-            <p data-es>Zona Urbana Río es una de las zonas más céntricas de Tijuana, cerca de la frontera con San Diego.</p>
-            <p data-en>Zona Urbana Río is one of the most central areas of Tijuana, close to the San Diego border.</p>
+        <div class="map-card">
+          <div class="map-head">
+            <div>
+              <h3 data-es>¿Cómo llegar?</h3><h3 data-en>Getting here</h3>
+              <p data-es>Blvrd Gral. Rodolfo Sánchez Taboada 1012-Notaría 5, Zona Urbana Río, Tijuana.</p>
+              <p data-en>Blvrd Gral. Rodolfo Sánchez Taboada 1012-Notaría 5, Zona Urbana Río, Tijuana.</p>
+            </div>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Blvrd+Gral.+Rodolfo+S%C3%A1nchez+Taboada+1012-Notar%C3%ADa+5%2C+Zona+Urbana+R%C3%ADo+Tijuana%2C+22010+Tijuana%2C+B.C." target="_blank" rel="noopener" data-es>Abrir en Google Maps</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Blvrd+Gral.+Rodolfo+S%C3%A1nchez+Taboada+1012-Notar%C3%ADa+5%2C+Zona+Urbana+R%C3%ADo+Tijuana%2C+22010+Tijuana%2C+B.C." target="_blank" rel="noopener" data-en>Open in Google Maps</a>
           </div>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Zona+Urbana+R%C3%ADo+Tijuana+Dental+Estrada" target="_blank" rel="noopener" data-es>Abrir en Google Maps</a>
-          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Zona+Urbana+R%C3%ADo+Tijuana+Dental+Estrada" target="_blank" rel="noopener" data-en>Open in Google Maps</a>
+          <iframe class="gmap" src="https://maps.google.com/maps?q=32.52528,-117.021606&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación en Google Maps" allowfullscreen></iframe>
         </div>
       </div>
     </div>
@@ -365,11 +370,7 @@ footer b{color:var(--ink)}
 
 <a class="cta-float" href="#agendar" aria-label="Solicitar cita">
   <span class="cta-tooth" aria-hidden="true">
-    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <path d="M32 11c-6-5-17-4-20 4-2 5 0 10 1 15 1 6 2 16 6 16 3 0 3-10 6-10h14c3 0 3 10 6 10 4 0 5-10 6-16 1-5 3-10 1-15-3-8-14-9-20-4z" fill="#ff5a45"/>
-      <path d="M23 25c3-3 6-4 9-4s6 1 9 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M26 33c3 2 9 2 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-    </svg>
+    <img src="img/muela-logo.png" alt="">
   </span>
   <span class="cta-label"><span data-es>Solicitar cita</span><span data-en>Request visit</span></span>
 </a>
