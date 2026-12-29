@@ -108,7 +108,11 @@ footer b{color:var(--ink)}
 .sim-actions .btn{flex:1;min-width:125px}
 .sim-note{font-size:12px;color:var(--muted);margin:0}
 .sim-toast{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(12,42,58,.88);color:#fff;padding:10px 12px;border-radius:12px;font-size:12.5px;text-align:center;display:none;z-index:2}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 10px 24px rgba(31,168,85,.4)}
+.cta-float{position:fixed;right:16px;bottom:18px;z-index:70;display:flex;flex-direction:column;align-items:center;gap:5px;width:92px;padding:11px 8px 10px;border-radius:24px;background:linear-gradient(160deg,#ff7a66,#ff5742);color:#fff;text-decoration:none;box-shadow:0 12px 30px rgba(255,87,66,.40);border:2px solid #fff;transition:transform .15s ease}
+.cta-float:hover{transform:translateY(-2px) scale(1.03)}
+.cta-tooth{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.cta-tooth svg{width:30px;height:30px;display:block}
+.cta-label{font-size:11.5px;font-weight:800;line-height:1.12;text-align:center;letter-spacing:.1px}
 @media (max-width:900px){
   .hero-grid,.split,.booking,.location,.sim-wrap{grid-template-columns:1fr}
   .services,.trust{grid-template-columns:repeat(2,1fr)}
@@ -131,7 +135,10 @@ footer b{color:var(--ink)}
   .hero-photo{max-width:240px}
   .brand img{height:44px}
   .btn-wa.header-wa{display:none}
-  .wa-float{display:none}
+  .cta-float{width:76px;padding:9px 6px 8px;border-radius:20px;right:10px;bottom:12px}
+  .cta-tooth{width:38px;height:38px}
+  .cta-tooth svg{width:25px;height:25px}
+  .cta-label{font-size:10px}
 }
 </style>
 </head>
@@ -150,7 +157,6 @@ footer b{color:var(--ink)}
     </nav>
     <div class="nav-actions">
       <button class="lang" id="langBtn" onclick="toggleLang()">EN</button>
-      <a class="btn btn-wa header-wa" href="https://wa.me/526641143574?text=Hola%20Dra.%20Yesenia%2C%20quiero%20agendar%20una%20cita%20dental" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
 </header>
@@ -164,11 +170,6 @@ footer b{color:var(--ink)}
         <h1 data-en>Take care of you, and I’ll <em>take care of your smile.</em></h1>
         <p class="lead" data-es>Consulta dental, estudios radiográficos y blanqueamiento en un mismo lugar. Atención en español e inglés para pacientes de Tijuana y San Diego.</p>
         <p class="lead" data-en>Dental check-ups, x-rays and whitening in one place. Care in Spanish and English for patients from Tijuana and San Diego.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-wa" href="https://wa.me/526641143574?text=Hola%20Dra.%20Yesenia%2C%20quiero%20agendar%20una%20cita%20dental" target="_blank" rel="noopener">💬 <span data-es>Solicitar cita por WhatsApp</span><span data-en>Request an appointment on WhatsApp</span></a>
-          <a class="btn btn-primary" href="#agendar" data-es>Solicitar cita</a><a class="btn btn-primary" href="#agendar" data-en>Request appointment</a>
-          <a class="btn btn-ghost" href="tel:+526641143574">📞 +52 664 114 3574</a>
-        </div>
       </div>
       <div class="hero-photo">
         <div class="frame"><img src="img/doctora-cuerpo-entero.jpg" alt="Dra. Yesenia Estrada, Dental Estrada, Tijuana"></div>
@@ -362,7 +363,16 @@ footer b{color:var(--ink)}
   </footer>
 </main>
 
-<a class="wa-float" href="https://wa.me/526641143574?text=Hola%20Dra.%20Yesenia%2C%20quiero%20agendar%20una%20cita%20dental" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="cta-float" href="#agendar" aria-label="Solicitar cita">
+  <span class="cta-tooth" aria-hidden="true">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 11c-6-5-17-4-20 4-2 5 0 10 1 15 1 6 2 16 6 16 3 0 3-10 6-10h14c3 0 3 10 6 10 4 0 5-10 6-16 1-5 3-10 1-15-3-8-14-9-20-4z" fill="#ff5a45"/>
+      <path d="M23 25c3-3 6-4 9-4s6 1 9 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M26 33c3 2 9 2 12 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="cta-label"><span data-es>Solicitar cita</span><span data-en>Request visit</span></span>
+</a>
 
 <script>
 let lang = 'es';
