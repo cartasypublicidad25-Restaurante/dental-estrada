@@ -90,20 +90,48 @@ form button{grid-column:1/-1;width:100%;padding:13px}
 .map p{margin:6px 0 16px;color:#c5dfea;font-size:14px}
 footer{padding:28px 0 40px;color:var(--muted);font-size:12.5px;text-align:center}
 footer b{color:var(--ink)}
+.sim-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.sim-stage{position:relative;background:#0c2a3a;border-radius:26px;overflow:hidden;aspect-ratio:1/1;display:grid;place-items:center;box-shadow:var(--shadow)}
+.sim-stage canvas{width:100%;height:100%;object-fit:contain;display:block}
+.sim-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#cfe3ee;text-align:center;padding:24px;cursor:pointer;background:radial-gradient(circle at 50% 40%, rgba(255,107,87,.18), transparent 58%)}
+.sim-empty b{font-size:20px;color:#fff}
+.sim-empty span{font-size:13.5px;max-width:290px;color:#b7cfdb}
+.sim-loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(12,42,58,.80);color:#fff;font-weight:700;font-size:14px;text-align:center;padding:20px}
+.sim-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 4px 14px rgba(12,42,58,.04)}
+.sim-upload{cursor:pointer;width:100%}
+.sim-ctrl{display:flex;flex-direction:column;gap:12px}
+.sim-ctrl label{font-size:13.5px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.sim-ctrl input[type=range]{width:100%;accent-color:#ff6b57;padding:0}
+.sim-check{font-weight:600!important;font-size:13px!important;color:var(--muted);display:flex!important;justify-content:flex-start!important;gap:8px;align-items:center}
+.sim-check input{width:auto}
+.sim-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sim-actions .btn{flex:1;min-width:125px}
+.sim-note{font-size:12px;color:var(--muted);margin:0}
+.sim-toast{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(12,42,58,.88);color:#fff;padding:10px 12px;border-radius:12px;font-size:12.5px;text-align:center;display:none;z-index:2}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;font-size:26px;text-decoration:none;box-shadow:0 10px 24px rgba(31,168,85,.4)}
 @media (max-width:900px){
-  .hero-grid,.split,.booking,.location{grid-template-columns:1fr}
+  .hero-grid,.split,.booking,.location,.sim-wrap{grid-template-columns:1fr}
   .services,.trust{grid-template-columns:repeat(2,1fr)}
   nav.menu{display:none}
   .hero-photo{max-width:270px}
   .booking{padding:22px}
 }
   @media (max-width:520px){
-  .trust{grid-template-columns:1fr}
+  .trust{grid-template-columns:repeat(2,1fr);gap:8px}
+  .trust div{padding:10px 11px;font-size:12px;align-items:flex-start}
   .services{grid-template-columns:1fr}
+  .card{flex-direction:row;align-items:stretch}
+  .card-media{width:112px;min-width:112px;aspect-ratio:1/1;font-size:38px}
+  .card-body{padding:13px 14px}
+  .card h3{font-size:16px;margin-top:0;line-height:1.2}
+  .card p{font-size:12.8px;line-height:1.45}
+  .card .tag{padding-top:6px;font-size:11.5px}
   form{grid-template-columns:1fr}
+  .sim-panel{padding:16px}
+  .hero-photo{max-width:240px}
   .brand img{height:44px}
   .btn-wa.header-wa{display:none}
+  .wa-float{display:none}
 }
 </style>
 </head>
@@ -209,6 +237,46 @@ footer b{color:var(--ink)}
           <p style="color:var(--muted)" data-en>Ask about current promotions for you and your family. Dr. Yesenia Estrada supports you before, during and after treatment.</p>
           <a class="btn btn-primary" href="https://wa.me/526641143574?text=Hola%20Dra.%20Yesenia%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20blanqueamiento%20dental" target="_blank" rel="noopener" data-es>Preguntar por WhatsApp</a>
           <a class="btn btn-primary" href="https://wa.me/526641143574?text=Hola%20Dra.%20Yesenia%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20blanqueamiento%20dental" target="_blank" rel="noopener" data-en>Ask on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulador">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-es>Simulador de sonrisa</p><p class="kicker" data-en>Smile simulator</p>
+        <h2 data-es>¿Cómo se vería tu sonrisa más blanca?</h2><h2 data-en>How would your brighter smile look?</h2>
+        <p data-es>Sube una foto sonriendo de frente y mira una vista previa al instante. La foto se procesa en tu celular y no se envía a ningún servidor.</p>
+        <p data-en>Upload a front-facing smiling photo and see an instant preview. Your photo is processed on your phone and never sent to a server.</p>
+      </div>
+      <div class="sim-wrap">
+        <div class="sim-stage">
+          <canvas id="simCanvas" width="600" height="600"></canvas>
+          <div class="sim-empty" id="simEmpty">
+            <div style="font-size:34px">📷</div>
+            <b data-es>Sube tu foto sonriendo</b><b data-en>Upload your smiling photo</b>
+            <span data-es>Toca aquí para elegir una foto donde se vea tu sonrisa.</span><span data-en>Tap here to choose a photo where your smile is visible.</span>
+          </div>
+          <div class="sim-loading" id="simLoading"><span data-es>Cargando simulador…</span><span data-en>Loading simulator…</span></div>
+          <div class="sim-toast" id="simToast"></div>
+        </div>
+        <div class="sim-panel">
+          <label class="sim-upload btn btn-primary" for="simFile">📷 <span data-es>Subir mi foto</span><span data-en>Upload my photo</span><input id="simFile" type="file" accept="image/*" hidden></label>
+          <div id="simGoWrap" hidden>
+            <button class="btn btn-primary" id="simGo" type="button" style="width:100%;padding:15px 18px;font-size:16px">✨ <span data-es>Blanquear mi sonrisa</span><span data-en>Whiten my smile</span></button>
+          </div>
+          <div class="sim-ctrl" id="simCtrl" hidden>
+            <label><span data-es>Blanqueamiento</span><span data-en>Whitening</span><span id="simVal">70%</span></label>
+            <input id="simRange" type="range" min="0" max="100" value="70" aria-label="Blanqueamiento">
+            <label class="sim-check"><input id="simCompare" type="checkbox"> <span data-es>Ver foto original (antes)</span><span data-en>Show original photo (before)</span></label>
+            <div class="sim-actions">
+              <button class="btn btn-primary" id="simDownload" type="button"><span data-es>Descargar</span><span data-en>Download</span></button>
+              <a class="btn btn-wa" href="https://wa.me/526641143574?text=Hola%20Dra.%20Yesenia%2C%20us%C3%A9%20el%20simulador%20de%20sonrisa%20y%20quiero%20agendar%20una%20cita%20dental" target="_blank" rel="noopener"><span data-es>Quiero mi cita</span><span data-en>Book my visit</span></a>
+            </div>
+          </div>
+          <p class="sim-note" data-es>Demo de blanqueamiento con fines ilustrativos. El resultado real y el diseño de sonrisa se valoran con la Dra. Estrada en consulta.</p>
+          <p class="sim-note" data-en>Illustrative whitening demo. Actual results and smile design are evaluated by Dr. Estrada in person.</p>
         </div>
       </div>
     </div>
@@ -326,6 +394,106 @@ function sendBooking(ev){
   window.open('https://wa.me/526641143574?text='+encodeURIComponent(msg),'_blank');
 }
 applyLang();
+</script>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const INNER_LIP = [78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95];
+let landmarker = null, imgBitmap = null, face = null, whiten = 70, showOriginal = false, active = false;
+const canvas = $('simCanvas'), ctx = canvas.getContext('2d');
+function setLoading(on){ $('simLoading').style.display = on ? 'flex' : 'none'; }
+function toast(msg){ const t = $('simToast'); if(!msg){ t.style.display='none'; return; } t.textContent = msg; t.style.display='block'; }
+async function getLandmarker(){
+  if(landmarker) return landmarker;
+  const { FilesetResolver, FaceLandmarker } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+  const fileset = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  landmarker = await FaceLandmarker.createFromOptions(fileset, {
+    baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task', delegate: 'CPU' },
+    runningMode: 'IMAGE', numFaces: 1, outputFaceBlendshapes: false, outputFacialTransformationMatrixes: false
+  });
+  return landmarker;
+}
+function drawBase(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#0c2a3a'; ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(imgBitmap,0,0,canvas.width,canvas.height);
+}
+function innerLipMask(lm,w,h){
+  const m = document.createElement('canvas'); m.width = w; m.height = h;
+  const mc = m.getContext('2d');
+  mc.filter = 'blur(2px)'; mc.fillStyle = '#fff'; mc.beginPath();
+  INNER_LIP.forEach((idx,i)=>{ const p = lm[idx]; const x = p.x*w, y = p.y*h; if(i) mc.lineTo(x,y); else mc.moveTo(x,y); });
+  mc.closePath(); mc.fill();
+  const d = mc.getImageData(0,0,w,h).data; const a = new Uint8ClampedArray(w*h);
+  for(let i=0;i<w*h;i++) a[i] = d[i*4+3];
+  return a;
+}
+function render(){
+  if(!imgBitmap) return;
+  drawBase();
+  if(!face || !active || showOriginal || whiten<=0) return;
+  const w = canvas.width, h = canvas.height; const lm = face.faceLandmarks[0];
+  const mask = innerLipMask(lm,w,h);
+  const img = ctx.getImageData(0,0,w,h); const d = img.data; const k = whiten/100;
+  for(let i=0;i<w*h;i++){
+    const ma = mask[i]; if(ma<8) continue;
+    const r = d[i*4], g = d[i*4+1], b = d[i*4+2];
+    const L = 0.299*r + 0.587*g + 0.114*b;
+    const redness = r - (g+b)/2;
+    const bright = Math.max(0, Math.min(1, (L-65)/55));
+    const notRed = Math.max(0, Math.min(1, (80-redness)/45));
+    const tooth = bright * notRed;
+    if(tooth<=0.05) continue;
+    const Y = Math.max(0, (r+g)/2 - b);
+    const lift = (255-L)*0.50*k;
+    const nr = r + lift + (L-r)*0.45*k + Y*0.22*k;
+    const ng = g + lift + (L-g)*0.45*k + Y*0.40*k;
+    const nb = b + lift + (L-b)*0.45*k + Y*1.05*k;
+    const mix = Math.min(1, ma/255) * tooth * (1 - Math.max(0, (L-225)/30)*0.6);
+    d[i*4]   = Math.max(0, Math.min(255, r + (nr-r)*mix));
+    d[i*4+1] = Math.max(0, Math.min(255, g + (ng-g)*mix));
+    d[i*4+2] = Math.max(0, Math.min(255, b + (nb-b)*mix));
+  }
+  ctx.putImageData(img,0,0);
+}
+async function processFile(file){
+  if(!file || !file.type.startsWith('image/')) return;
+  setLoading(true); toast('');
+  try{
+    const lm = await getLandmarker();
+    imgBitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 900/Math.max(imgBitmap.width, imgBitmap.height));
+    canvas.width = Math.round(imgBitmap.width*scale);
+    canvas.height = Math.round(imgBitmap.height*scale);
+    active = false; showOriginal = false; whiten = 0;
+    $('simCompare').checked = false;
+    $('simCtrl').hidden = true;
+    $('simGoWrap').hidden = true;
+    drawBase();
+    const res = lm.detect(canvas);
+    face = (res && res.faceLandmarks && res.faceLandmarks.length) ? res : null;
+    $('simEmpty').style.display = 'none';
+    if(face){ $('simGoWrap').hidden = false; }
+    else { toast('No detectamos un rostro. Prueba con una foto de frente, con buena luz y sonriendo.'); }
+  }catch(err){
+    window.__simErr = String(err && err.stack || err);
+    console.error(err);
+    toast('No se pudo procesar la foto. Revisa tu conexión e intenta de nuevo.');
+    $('simEmpty').style.display = 'flex';
+  }
+  setLoading(false);
+}
+$('simFile').addEventListener('change', (e)=>{ const f = e.target.files && e.target.files[0]; if(f) processFile(f); e.target.value = ''; });
+$('simEmpty').addEventListener('click', ()=>$('simFile').click());
+$('simGo').addEventListener('click', ()=>{
+  if(!face){ toast('No detectamos un rostro. Prueba con otra foto de frente y sonriendo.'); return; }
+  active = true; whiten = +$('simRange').value; $('simVal').textContent = whiten + '%';
+  $('simGoWrap').hidden = true; $('simCtrl').hidden = false; toast('');
+  render();
+});
+$('simRange').addEventListener('input', (e)=>{ whiten = +e.target.value; $('simVal').textContent = whiten + '%'; if(active) render(); });
+$('simCompare').addEventListener('change', (e)=>{ showOriginal = e.target.checked; if(active) render(); });
+$('simDownload').addEventListener('click', ()=>{ if(!imgBitmap) return; canvas.toBlob((b)=>{ const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'dental-estrada-simulador.jpg'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); }, 'image/jpeg', 0.92); });
+window.__simTestData = async (dataUrl)=>{ const blob = await (await fetch(dataUrl)).blob(); await processFile(blob); const g = $('simGo'); if(!$('simGoWrap').hidden) g.click(); };
 </script>
 </body>
 </html>
